@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ms-fiapx-video-api
+  # shortcut: JPA desativado até o banco ser configurado; remover este exclude quando ativar
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
