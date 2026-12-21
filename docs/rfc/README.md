@@ -25,9 +25,10 @@ Uma RFC que ninguém pode contestar é burocracia. Os ADRs deste projeto estão 
 
 ## Índice
 
-| RFC                                             | Título                          | Status                 | Data       | ADR gerado                                                        | Discussão |
-|-------------------------------------------------|---------------------------------|------------------------|------------|-------------------------------------------------------------------|-----------|
-| [0001](0001-notificar-o-cliente-pelo-resend.md) | Notificar o cliente pelo Resend | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0001](../adr/0001-usar-o-resend-para-notificar-o-cliente.md) |           |
+| RFC                                                   | Título                                | Status                 | Data       | ADR gerado                                                              | Discussão |
+|-------------------------------------------------------|---------------------------------------|------------------------|------------|-------------------------------------------------------------------------|-----------|
+| [0001](0001-notificar-o-cliente-pelo-resend.md)       | Notificar o cliente pelo Resend       | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0001](../adr/0001-usar-o-resend-para-notificar-o-cliente.md)       |           |
+| [0002](0002-organizar-o-codigo-dos-microsservicos.md) | Organizar o código dos microsserviços | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0002](../adr/0002-adotar-clean-architecture-nos-microsservicos.md) |           |
 
 ## Formato
 

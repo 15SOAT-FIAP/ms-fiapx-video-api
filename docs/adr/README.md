@@ -11,9 +11,10 @@ precisa ser discutida pelo time, o instrumento é uma RFC, em
 
 ## Índice
 
-| ADR                                                    | Título                                 | Status | Data       |
-|--------------------------------------------------------|----------------------------------------|--------|------------|
-| [0001](0001-usar-o-resend-para-notificar-o-cliente.md) | Usar o Resend para notificar o cliente | Aceito | 2026-12-20 |
+| ADR                                                          | Título                                       | Status | Data       |
+|--------------------------------------------------------------|----------------------------------------------|--------|------------|
+| [0001](0001-usar-o-resend-para-notificar-o-cliente.md)       | Usar o Resend para notificar o cliente       | Aceito | 2026-12-20 |
+| [0002](0002-adotar-clean-architecture-nos-microsservicos.md) | Adotar Clean Architecture nos microsserviços | Aceito | 2026-12-20 |
 
 ## Formato
 
