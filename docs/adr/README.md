@@ -15,6 +15,7 @@ precisa ser discutida pelo time, o instrumento é uma RFC, em
 |--------------------------------------------------------------|----------------------------------------------|--------|------------|
 | [0001](0001-usar-o-resend-para-notificar-o-cliente.md)       | Usar o Resend para notificar o cliente       | Aceito | 2026-12-20 |
 | [0002](0002-adotar-clean-architecture-nos-microsservicos.md) | Adotar Clean Architecture nos microsserviços | Aceito | 2026-12-20 |
+| [0003](0003-armazenar-os-videos-no-s3.md)                    | Armazenar os vídeos no S3                    | Aceito | 2026-12-20 |
 
 ## Formato
 
