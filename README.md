@@ -139,3 +139,12 @@ Para ver todos os comandos disponíveis, rode `make help`.
 | `POSTGRES_USER`     | Usuário do banco       |
 | `POSTGRES_PASSWORD` | Senha do banco         |
 | `DD_METRICS_ENABLED`, `DD_API_KEY` | Exportação de métricas para o Datadog, desligada por padrão |
+
+---
+
+## Documentação adicional
+
+### Arquitetura
+
+- **[Architecture Decision Records (ADRs)](docs/adr/README.md)** - Registro das decisões arquiteturais do projeto, sua motivação e consequências
+- **[Requests for Comments (RFCs)](docs/rfc/README.md)** - Propostas de mudança discutidas pelo time antes de virarem decisão
