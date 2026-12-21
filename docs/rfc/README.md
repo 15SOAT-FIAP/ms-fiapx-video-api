@@ -25,11 +25,12 @@ Uma RFC que ninguém pode contestar é burocracia. Os ADRs deste projeto estão 
 
 ## Índice
 
-| RFC                                                   | Título                                | Status                 | Data       | ADR gerado                                                              | Discussão |
-|-------------------------------------------------------|---------------------------------------|------------------------|------------|-------------------------------------------------------------------------|-----------|
-| [0001](0001-notificar-o-cliente-pelo-resend.md)       | Notificar o cliente pelo Resend       | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0001](../adr/0001-usar-o-resend-para-notificar-o-cliente.md)       |           |
-| [0002](0002-organizar-o-codigo-dos-microsservicos.md) | Organizar o código dos microsserviços | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0002](../adr/0002-adotar-clean-architecture-nos-microsservicos.md) |           |
-| [0003](0003-armazenar-os-videos-no-s3.md)             | Armazenar os vídeos no S3             | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0003](../adr/0003-armazenar-os-videos-no-s3.md)                    |           |
+| RFC                                                             | Título                                          | Status                 | Data       | ADR gerado                                                                      | Discussão |
+|-----------------------------------------------------------------|-------------------------------------------------|------------------------|------------|---------------------------------------------------------------------------------|-----------|
+| [0001](0001-notificar-o-cliente-pelo-resend.md)                 | Notificar o cliente pelo Resend                 | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0001](../adr/0001-usar-o-resend-para-notificar-o-cliente.md)               |           |
+| [0002](0002-organizar-o-codigo-dos-microsservicos.md)           | Organizar o código dos microsserviços           | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0002](../adr/0002-adotar-clean-architecture-nos-microsservicos.md)         |           |
+| [0003](0003-armazenar-os-videos-no-s3.md)                       | Armazenar os vídeos no S3                       | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0003](../adr/0003-armazenar-os-videos-no-s3.md)                            |           |
+| [0004](0004-comunicar-o-resultado-do-processamento-por-fila.md) | Comunicar o resultado do processamento por fila | `Encerrada - Aprovada` | 20/12/2026 | [ADR-0004](../adr/0004-usar-sqs-para-comunicar-o-resultado-do-processamento.md) |           |
 
 ## Formato
 

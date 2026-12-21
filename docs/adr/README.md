@@ -11,11 +11,12 @@ precisa ser discutida pelo time, o instrumento é uma RFC, em
 
 ## Índice
 
-| ADR                                                          | Título                                       | Status | Data       |
-|--------------------------------------------------------------|----------------------------------------------|--------|------------|
-| [0001](0001-usar-o-resend-para-notificar-o-cliente.md)       | Usar o Resend para notificar o cliente       | Aceito | 2026-12-20 |
-| [0002](0002-adotar-clean-architecture-nos-microsservicos.md) | Adotar Clean Architecture nos microsserviços | Aceito | 2026-12-20 |
-| [0003](0003-armazenar-os-videos-no-s3.md)                    | Armazenar os vídeos no S3                    | Aceito | 2026-12-20 |
+| ADR                                                                  | Título                                               | Status | Data       |
+|----------------------------------------------------------------------|------------------------------------------------------|--------|------------|
+| [0001](0001-usar-o-resend-para-notificar-o-cliente.md)               | Usar o Resend para notificar o cliente               | Aceito | 2026-12-20 |
+| [0002](0002-adotar-clean-architecture-nos-microsservicos.md)         | Adotar Clean Architecture nos microsserviços         | Aceito | 2026-12-20 |
+| [0003](0003-armazenar-os-videos-no-s3.md)                            | Armazenar os vídeos no S3                            | Aceito | 2026-12-20 |
+| [0004](0004-usar-sqs-para-comunicar-o-resultado-do-processamento.md) | Usar SQS para comunicar o resultado do processamento | Aceito | 2026-12-20 |
 
 ## Formato
 
