@@ -24,9 +24,9 @@ primeiro caso de uso. Um integrante que passa de um serviço para o outro precis
 reaprender onde fica cada coisa, e a revisão de Pull Request fica mais lenta.
 
 A divisão convencional do Spring em `controller`, `service` e `repository`, com a entidade
-JPA servindo também de modelo de domínio, amarra a regra de negócio ao framework e ao
-banco. Testar uma regra passa a exigir contexto Spring ou banco, e o projeto tem um gate de
-cobertura mínima de 80% no CI.
+JPA servindo também de modelo de domínio, acopla a regra de negócio ao framework e ao
+banco. Testar uma regra passa a exigir contexto Spring ou banco. O projeto tem um gate de
+cobertura mínima de 80% no CI, então esse custo se repete em cada teste.
 
 A escolha precisa ser feita agora. Reorganizar as camadas depois que os casos de uso
 existirem é uma reescrita, e nos dois repositórios.
@@ -79,34 +79,34 @@ dois microsserviços.
   tempo de revisão e de troca entre repositórios.
 - O domínio não depende de Spring nem de banco, então as regras de negócio são testadas com
   testes unitários simples, o que ajuda a manter o gate de 80% de cobertura.
-- Trocar a tecnologia de persistência ou de entrada afeta só os adapters, já que o domínio
-  conhece apenas as interfaces das portas.
+- Trocar a tecnologia de persistência ou de entrada afeta só os `adapters`, já que o
+  `domain` conhece apenas as interfaces das portas.
 - Um caso de uso por pacote deixa claro, pelo nome do pacote, o que cada serviço faz.
 
 **Riscos e custos.**
 
 - O volume de código cresce: cada operação exige interface, service, DTOs, mapper e
   presenter, mesmo quando é simples.
-- O `ms-fiapx-video-processor` tem pouca regra de negócio e muita integração. Nele, as
-  camadas podem ficar finas, com casos de uso que só repassam chamadas.
-- Nada na build impede que uma anotação de framework entre no `domain`. A disciplina
-  depende da revisão de Pull Request.
-- Os mappers entre camadas são código repetitivo, sem regra de negócio, que precisa
-  acompanhar as duas pontas.
+- O `ms-fiapx-video-processor` tem pouca regra de negócio e muita integração. Nele,
+  algumas camadas podem ter pouco código, com casos de uso que só repassam chamadas.
+- Nada na build impede que uma anotação de framework entre no `domain`. Só a revisão de
+  Pull Request evita isso.
+- Os mappers entre camadas são código repetitivo, sem regra de negócio, que precisa mudar
+  sempre que uma das classes que ele converte muda.
 - Sem biblioteca compartilhada, o mesmo código de `config` e `shared` pode ser repetido nos
   dois repositórios.
 
 ## Alternativas consideradas
 
 - **Divisão convencional em `controller`, `service` e `repository`.** É a forma mais rápida
-  de escrever e a mais familiar no Spring. Amarra a regra de negócio ao framework e ao
+  de escrever e a mais familiar no Spring. Acopla a regra de negócio ao framework e ao
   banco, e testar uma regra passa a exigir contexto Spring ou banco.
 - **Arquitetura hexagonal sem casos de uso individuais.** Resolve a inversão de dependência
   com menos arquivos, mas concentra várias operações por serviço e deixa menos evidente o
   que a aplicação faz.
 - **Organização por funcionalidade**, agrupando tudo de um conceito em um pacote sem
-  separar camadas. Tem menos cerimônia, mas não impede o acoplamento ao framework dentro de
-  cada pacote.
+  separar camadas. Gera menos arquivos por operação, mas não impede o acoplamento ao
+  framework dentro de cada pacote.
 - **Deixar cada microsserviço escolher a própria organização.** Dá liberdade a quem começa
   cada repositório, mas cada integrante precisa reaprender a estrutura ao trocar de serviço.
 
