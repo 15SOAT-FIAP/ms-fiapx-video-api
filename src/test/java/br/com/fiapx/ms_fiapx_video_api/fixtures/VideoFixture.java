@@ -1,5 +1,6 @@
 package br.com.fiapx.ms_fiapx_video_api.fixtures;
 
+import br.com.fiapx.ms_fiapx_video_api.adapters.gateways.VideoEntity;
 import br.com.fiapx.ms_fiapx_video_api.domain.Video;
 import br.com.fiapx.ms_fiapx_video_api.domain.VideoStatus;
 
@@ -32,6 +33,21 @@ public final class VideoFixture {
         UUID id = UUID.randomUUID();
         return Video.reconstruct(id, userId, USER_EMAIL, FILENAME, VideoStatus.AWAITING_UPLOAD,
                 originalFileKey(id), null, createdAt, createdAt);
+    }
+
+    public static VideoEntity entityWithStatus(VideoStatus status) {
+        UUID id = UUID.randomUUID();
+        return VideoEntity.builder()
+                .id(id)
+                .userId(USER_ID)
+                .userEmail(USER_EMAIL)
+                .originalFilename(FILENAME)
+                .status(status)
+                .originalFileKey(originalFileKey(id))
+                .resultFileKey(resultFileKey(id, status))
+                .createdAt(CREATED_AT)
+                .updatedAt(UPDATED_AT)
+                .build();
     }
 
     private static String originalFileKey(UUID id) {
