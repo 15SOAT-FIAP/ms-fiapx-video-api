@@ -2,9 +2,11 @@ package br.com.fiapx.ms_fiapx_video_api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
+@Import(TestcontainersConfiguration.class)
 @SpringBootTest
-class MsFiapxVideoApiApplicationTests {
+class MsFiapxVideoApiApplicationIT {
 
 	@Test
 	void contextLoads() {
