@@ -139,3 +139,11 @@ Para ver todos os comandos disponíveis, rode `make help`.
 | `POSTGRES_USER`     | Usuário do banco       |
 | `POSTGRES_PASSWORD` | Senha do banco         |
 | `DD_METRICS_ENABLED`, `DD_API_KEY` | Exportação de métricas para o Datadog, desligada por padrão |
+
+---
+
+## Documentação adicional
+
+### Arquitetura
+
+- **[Diagrama de Sequência](docs/SEQUENCE_DIAGRAM.md)** - Passos do processamento de um vídeo, do login ao download do `.zip`, com os casos de erro e as filas
