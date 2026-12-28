@@ -146,5 +146,6 @@ Para ver todos os comandos disponíveis, rode `make help`.
 
 ### Arquitetura
 
+- **[Diagrama de Sequência](docs/SEQUENCE_DIAGRAM.md)** - Passos do processamento de um vídeo, do login ao download do `.zip`, com os casos de erro e as filas
 - **[Architecture Decision Records (ADRs)](docs/adr/README.md)** - Registro das decisões arquiteturais do projeto, sua motivação e consequências
 - **[Requests for Comments (RFCs)](docs/rfc/README.md)** - Propostas de mudança discutidas pelo time antes de virarem decisão
