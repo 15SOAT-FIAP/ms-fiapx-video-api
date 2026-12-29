@@ -1,6 +1,8 @@
 spring:
   application:
     name: ms-fiapx-video-api
+  profiles:
+    active: dev
   config:
     import: optional:file:.env[.properties]
   datasource:
@@ -10,6 +12,19 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:us-east-1}
+fiapx:
+  storage:
+    bucket: fiapx-videos
+  upload:
+    max-size: ${UPLOAD_MAX_SIZE:500MB}
+    url-expiration: ${UPLOAD_URL_EXPIRATION:1h}
+  provisional-user:
+    id: ${PROVISIONAL_USER_ID:provisional-user}
+    email: ${PROVISIONAL_USER_EMAIL:usuario@example.com}
 management:
   datadog:
     metrics:

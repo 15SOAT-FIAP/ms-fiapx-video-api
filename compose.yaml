@@ -1,4 +1,21 @@
 services:
+  localstack:
+    image: localstack/localstack:4.13.1
+    container_name: ms-fiapx-video-api-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=us-east-1
+      - S3_SKIP_SIGNATURE_VALIDATION=0
+    volumes:
+      - "./localstack/init/ready.d:/etc/localstack/init/ready.d"
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s localhost:4566/_localstack/init/ready | grep -q '\"completed\": true'" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   postgres:
     image: postgres:18
     container_name: ms-fiapx-video-api-db
@@ -22,11 +39,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      localstack:
+        condition: service_healthy
+    env_file: .env
     environment:
-      SPRING_PROFILES_ACTIVE: docker
+      SPRING_PROFILES_ACTIVE: dev
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "8081:8080"
 

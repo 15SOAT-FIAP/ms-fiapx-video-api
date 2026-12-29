@@ -71,6 +71,14 @@ class VideoTest {
                     .isInstanceOf(InvalidVideoDataException.class);
         }
 
+        @ParameterizedTest
+        @ValueSource(strings = {"a\0.mp4", "a\n.mp4", "a\u007F.mp4"})
+        void shouldThrowWhenFilenameHasControlCharacters(String filename) {
+            assertThatThrownBy(() -> Video.create(USER_ID, USER_EMAIL, filename))
+                    .isInstanceOf(InvalidVideoDataException.class)
+                    .hasMessageContaining("caracteres de controle");
+        }
+
         @Test
         void shouldCreateVideoWhenFilenameHas255Characters() {
             var filename = "a".repeat(255);
