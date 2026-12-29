@@ -49,6 +49,8 @@ br.com.fiapx.ms_fiapx_video_api
 | Spring Actuator      | Endpoint de saúde (`/actuator/health`)                           | `spring-boot-starter-actuator`        |
 | Micrometer Datadog   | Exportação de métricas para o Datadog                            | `micrometer-registry-datadog`         |
 | PostgreSQL           | Driver JDBC                                                      | `postgresql`                          |
+| Flyway               | Migrations do banco, aplicadas ao subir a aplicação              | `spring-boot-starter-flyway`          |
+| Testcontainers       | PostgreSQL em container para os testes com banco                 | `testcontainers-postgresql`           |
 | Lombok               | Redução de código boilerplate                                    | `lombok`                              |
 | Spring Boot DevTools | Reinício automático durante o desenvolvimento                    | `spring-boot-devtools`                |
 | JaCoCo               | Relatório de cobertura e gate mínimo de 80%                      | `jacoco-maven-plugin`                 |
@@ -60,6 +62,7 @@ br.com.fiapx.ms_fiapx_video_api
 ### Aplicação e build
 
 - `application.yaml`: configuração base da aplicação;
+- `db/migration/`: migrations do Flyway;
 - `pom.xml`: dependências e plugins do Maven.
 
 ### Docker
@@ -128,6 +131,17 @@ A aplicação fica disponível em `http://localhost:8081`.
 A documentação interativa fica no Swagger UI, em `http://localhost:8080/swagger-ui.html`. Pelo `compose.yaml`, use a porta `8081`.
 
 Para ver todos os comandos disponíveis, rode `make help`.
+
+---
+
+## Testes
+
+Os testes com o sufixo `IT` sobem um PostgreSQL com o Testcontainers, então precisam do Docker rodando.
+
+```bash
+make test     # testes unitários, sem Docker
+make verify   # todos os testes, inclusive os *IT, e o gate de cobertura
+```
 
 ---
 
