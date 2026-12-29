@@ -33,6 +33,9 @@ public class Video {
             throw new InvalidVideoDataException(
                     "O campo originalFilename deve ter no máximo " + MAX_FILENAME_LENGTH + " caracteres");
         }
+        if (originalFilename.chars().anyMatch(Character::isISOControl)) {
+            throw new InvalidVideoDataException("O campo originalFilename não pode ter caracteres de controle");
+        }
 
         UUID id = UUID.randomUUID();
         Instant now = now();
