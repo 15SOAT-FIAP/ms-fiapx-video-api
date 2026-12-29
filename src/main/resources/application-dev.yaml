@@ -1,0 +1,12 @@
+spring:
+  cloud:
+    aws:
+      endpoint: http://localhost:4566
+      credentials:
+        access-key: test
+        secret-key: test
+      s3:
+        path-style-access-enabled: true
+fiapx:
+  cors:
+    allowed-origins: http://localhost:5173
