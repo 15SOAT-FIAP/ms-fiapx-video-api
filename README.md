@@ -50,7 +50,8 @@ br.com.fiapx.ms_fiapx_video_api
 | Micrometer Datadog   | Exportação de métricas para o Datadog                            | `micrometer-registry-datadog`         |
 | PostgreSQL           | Driver JDBC                                                      | `postgresql`                          |
 | Flyway               | Migrations do banco, aplicadas ao subir a aplicação              | `spring-boot-starter-flyway`          |
-| Testcontainers       | PostgreSQL em container para os testes com banco                 | `testcontainers-postgresql`           |
+| Spring Cloud AWS     | URLs pré-assinadas do S3                                         | `spring-cloud-aws-starter-s3`         |
+| Testcontainers       | PostgreSQL e LocalStack em container para os testes              | `testcontainers-postgresql`, `testcontainers-localstack`, `spring-cloud-aws-testcontainers` |
 | Lombok               | Redução de código boilerplate                                    | `lombok`                              |
 | Spring Boot DevTools | Reinício automático durante o desenvolvimento                    | `spring-boot-devtools`                |
 | JaCoCo               | Relatório de cobertura e gate mínimo de 80%                      | `jacoco-maven-plugin`                 |
@@ -62,14 +63,16 @@ br.com.fiapx.ms_fiapx_video_api
 ### Aplicação e build
 
 - `application.yaml`: configuração base da aplicação;
+- `application-dev.yaml`: ambiente local, com o S3 do LocalStack. É o perfil padrão;
+- `application-k8s.yaml`: ambiente na AWS. O deploy precisa definir `SPRING_PROFILES_ACTIVE=k8s`;
 - `db/migration/`: migrations do Flyway;
 - `pom.xml`: dependências e plugins do Maven.
 
 ### Docker
 
 - `Dockerfile`: build multi-stage da aplicação;
-- `compose.yaml`: ambiente completo, com PostgreSQL e aplicação;
-- `compose.db.yaml`: apenas PostgreSQL, para rodar a aplicação na IDE;
+- `compose.yaml`: PostgreSQL, LocalStack e aplicação. O `make dev-up` sobe só os dois primeiros, para rodar a aplicação na IDE;
+- `localstack/init/ready.d/`: script que cria o bucket local e a regra de CORS;
 - `.dockerignore`: arquivos ignorados no build da imagem.
 
 ### Utilitários locais
@@ -110,7 +113,7 @@ cp env.example .env
 ### Opção 1: dependências no Docker e aplicação na IDE
 
 ```bash
-make dev-up   # PostgreSQL em localhost:5433
+make dev-up   # PostgreSQL em localhost:5433 e S3 (LocalStack) em localhost:4566
 make run      # aplicação em localhost:8080
 ```
 
@@ -130,13 +133,22 @@ A aplicação fica disponível em `http://localhost:8081`.
 
 A documentação interativa fica no Swagger UI, em `http://localhost:8080/swagger-ui.html`. Pelo `compose.yaml`, use a porta `8081`.
 
+### Envio de um vídeo
+
+O arquivo não passa pela API. O envio tem duas etapas:
+
+1. `POST /api/v1/videos` com `originalFilename` e `sizeBytes`. A API registra o vídeo e devolve a URL temporária em `upload`;
+2. `PUT` do arquivo direto para `upload.url`, com os cabeçalhos de `upload.headers`. O tamanho precisa ser igual ao `sizeBytes` informado.
+
+São aceitos MP4, MOV, AVI e MKV de até 500 MB. No ambiente local, a API e o bucket aceitam chamadas do navegador a partir de `http://localhost:5173`.
+
 Para ver todos os comandos disponíveis, rode `make help`.
 
 ---
 
 ## Testes
 
-Os testes com o sufixo `IT` sobem um PostgreSQL com o Testcontainers, então precisam do Docker rodando.
+Os testes com o sufixo `IT` usam o Testcontainers para subir um PostgreSQL. Os que usam o S3 também sobem um LocalStack. Por isso, o Docker precisa estar rodando.
 
 ```bash
 make test     # testes unitários, sem Docker
@@ -152,6 +164,12 @@ make verify   # todos os testes, inclusive os *IT, e o gate de cobertura
 | `POSTGRES_DB`       | Nome do banco de dados |
 | `POSTGRES_USER`     | Usuário do banco       |
 | `POSTGRES_PASSWORD` | Senha do banco         |
+| `UPLOAD_MAX_SIZE` | Tamanho máximo do vídeo, `500MB` por padrão |
+| `UPLOAD_URL_EXPIRATION` | Validade da URL de upload, `1h` por padrão |
+| `PROVISIONAL_USER_ID`, `PROVISIONAL_USER_EMAIL` | Dono dos vídeos enquanto não há autenticação |
+| `SPRING_PROFILES_ACTIVE` | Perfil da aplicação: `dev` (padrão) ou `k8s` |
+| `POSTGRES_HOST`, `S3_BUCKET` | Endereço do banco e nome do bucket. Obrigatórias no perfil `k8s` |
+| `AWS_REGION` | Região da AWS, `us-east-1` por padrão |
 | `DD_METRICS_ENABLED`, `DD_API_KEY` | Exportação de métricas para o Datadog, desligada por padrão |
 
 ---
